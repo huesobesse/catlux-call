@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CatLux · QR sheet</title>
+<title>CatLux · QR por sector</title>
 <style>
 body{font:16px system-ui,sans-serif;margin:16px;color:#1c2a24}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
@@ -22,23 +22,22 @@ button{font-size:16px;padding:10px 16px;border:0;border-radius:8px;background:#1
 <body>
 <div class="ctl">
   <input id="url" value="https://huesobesse.github.io/catlux-call/" aria-label="Site address">
-  <input id="n" type="number" min="1" max="99" value="44" style="width:90px" aria-label="Number of tables">
   <button id="go">Make QR codes</button>
   <button id="pr">Print</button>
 </div>
 <div class="grid" id="g"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
+var SECTORS=[["Salón","salon"],["Comedor","comedor"],["Piscina","piscina"],["Deck 1","deck-1"],["Deck 2","deck-2"],["Deck 3","deck-3"],["Sauna","sauna"],["Trampolín","trampolin"]];
 function make(){
   var base=document.getElementById("url").value.trim().replace(/#.*$/,"").replace(/\/?$/,"/");
-  var n=Math.min(99,Math.max(1,parseInt(document.getElementById("n").value,10)||1));
   var g=document.getElementById("g");g.innerHTML="";
-  for(var i=1;i<=n;i++){
+  SECTORS.forEach(function(s,i){
     var c=document.createElement("div");c.className="card";
-    c.innerHTML="<h2>Mesa "+i+"</h2><p style='font-size:17px;font-weight:600;margin:2px 0'>Escanea para llamar al mesero</p><p style='font-size:12px;color:#555;margin:0 0 8px'>Table "+i+" · Scan to call your waiter</p><div class='qr' id='q"+i+"'></div><div class='small'>Mesero · Cuenta</div>";
+    c.innerHTML="<h2>"+s[0]+"</h2><p style='font-size:17px;font-weight:600;margin:2px 0'>Escanea para llamar al mesero</p><p style='font-size:12px;color:#555;margin:0 0 8px'>Scan to call your waiter</p><div class='qr' id='q"+i+"'></div><div class='small'>Mesero · Cuenta</div>";
     g.appendChild(c);
-    new QRCode(document.getElementById("q"+i),{text:base+"#t-"+i,width:170,height:170,correctLevel:QRCode.CorrectLevel.M});
-  }
+    new QRCode(document.getElementById("q"+i),{text:base+"#s-"+s[1],width:170,height:170,correctLevel:QRCode.CorrectLevel.M});
+  });
 }
 document.getElementById("go").onclick=make;
 document.getElementById("pr").onclick=function(){window.print()};
